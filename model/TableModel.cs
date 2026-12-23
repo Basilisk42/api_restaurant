@@ -2,7 +2,7 @@
 {
     public class TablesModel
     {
-        public string Tableid { get; set; }
+        public Guid Tableid { get; set; }
         public string Tablename { get; set; }
         public string Tablestatus { get; set; }
         public int Tablesize { get; set; }

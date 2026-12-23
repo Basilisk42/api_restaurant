@@ -9,7 +9,6 @@
   <ItemGroup>
     <ProjectReference Include="..\DAL\DAL.csproj" />
     <ProjectReference Include="..\model\Model.csproj" />
-    <ProjectReference Include="..\WebApplication1\api_restaurant_admin.csproj" />
   </ItemGroup>
 
 </Project>

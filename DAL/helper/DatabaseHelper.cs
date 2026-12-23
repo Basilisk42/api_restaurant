@@ -13,7 +13,7 @@ namespace DAL.Helper
 
         public DatabaseHelper(IConfiguration configuration)
         {
-            _connectionString = configuration.GetConnectionString("DefaultConnection")
+            _connectionString = configuration.GetConnectionString("Default Connection")
                 ?? throw new InvalidOperationException(
                     "Chưa cấu hình chuỗi kết nối.");
         }

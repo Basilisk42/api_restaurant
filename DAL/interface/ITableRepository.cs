@@ -10,7 +10,7 @@ namespace DAL
 {
     public partial interface ITableRepository
     {
-        bool Create(TablesModel model);
+        Guid Create(TablesModel model);
         bool Update(TablesModel model);
         List<TablesModel> GetDataAll();
     }

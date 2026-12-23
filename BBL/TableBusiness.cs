@@ -10,10 +10,7 @@ namespace BBL
         {
             _res = TablesGroupRes;
         }
-        public bool Create(TablesModel model)
-        {
-            return _res.Create(model);
-        }
+        public Guid Create(TablesModel model) => _res.Create(model);
         public bool Update(TablesModel model)
         {
             return _res.Update(model);

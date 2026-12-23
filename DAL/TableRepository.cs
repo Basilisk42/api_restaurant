@@ -7,7 +7,10 @@ namespace DAL
     {
         private readonly IDatabaseHelper _dbHelper;
         public TableRepository(IDatabaseHelper dbHelper) => _dbHelper = dbHelper;
-        public bool Create(TablesModel model) => Save("sp_createtable", model);
+        public Guid Create(TablesModel model) =>
+    _dbHelper.ExecuteScalar<Guid>("sp_createtable",
+        new { model.Tablename, model.Tablesize },
+        CommandType.StoredProcedure);
         public bool Update(TablesModel model) => Save("sp_updatetable", model);
         private bool Save(string procedureName, TablesModel model)
         {
