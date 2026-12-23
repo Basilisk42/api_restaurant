@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35919.96
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication1", "WebApplication1\WebApplication1.csproj", "{FFC89EC1-1B65-4B18-AE85-3C45B24BB085}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "api_restaurant_admin", "WebApplication1\api_restaurant_admin.csproj", "{FFC89EC1-1B65-4B18-AE85-3C45B24BB085}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{E9FCD260-1ACF-4A76-9C34-6E4B5A60BFB9}"
 EndProject

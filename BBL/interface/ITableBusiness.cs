@@ -1,18 +1,16 @@
-﻿using model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using model;
 
-
-namespace DAL
+namespace BBL
 {
-    public partial interface ItableRepository
+    public partial interface ITableBusiness
     {
         bool Create(TablesModel model);
         bool Update(TablesModel model);
-        TablesModel GetDatabyID(string id);
         List<TablesModel> GetDataAll();
     }
 }
