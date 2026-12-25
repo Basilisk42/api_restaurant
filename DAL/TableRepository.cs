@@ -7,23 +7,23 @@ namespace DAL
     {
         private readonly IDatabaseHelper _dbHelper;
         public TableRepository(IDatabaseHelper dbHelper) => _dbHelper = dbHelper;
-        public Guid Create(TablesModel model) =>
+        public Guid Create(TableModel model) =>
     _dbHelper.ExecuteScalar<Guid>("sp_createtable",
         new { model.Tablename, model.Tablesize },
         CommandType.StoredProcedure);
-        public bool Update(TablesModel model) => Save("sp_updatetable", model);
-        private bool Save(string procedureName, TablesModel model)
+        public bool Update(TableModel model) => Save("sp_updatetable", model);
+        private bool Save(string procedureName, TableModel model)
         {
             _dbHelper.Execute(procedureName, new
             {
-                model.Tableid,
+                model.tableid,
                 model.Tablename,
                 model.Tablesize,
             }, CommandType.StoredProcedure);
             return true;
         }
-        public List<TablesModel> GetDataAll() =>
-            _dbHelper.Query<TablesModel>("sp_slttable",
+        public List<TableModel> GetDataAll() =>
+            _dbHelper.Query<TableModel>("sp_slttable",
                 commandType: CommandType.StoredProcedure).ToList();
     }
 }

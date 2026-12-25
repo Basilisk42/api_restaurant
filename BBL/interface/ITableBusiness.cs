@@ -9,8 +9,8 @@ namespace BBL
 {
     public partial interface ITableBusiness
     {
-        Guid Create(TablesModel model);
-        bool Update(TablesModel model);
-        List<TablesModel> GetDataAll();
+        Guid Create(TableModel model);
+        bool Update(TableModel model);
+        List<TableModel> GetDataAll();
     }
 }

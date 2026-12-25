@@ -11,21 +11,21 @@ namespace api_restaurant_admin.Controllers;
 [ApiVersion("1.0")]
 [Route("api/[controller]")]
 [Route("api/v{version:apiVersion}/[controller]")]
-public sealed class ItemController : ControllerBase
+public sealed class TableController : ControllerBase
 {
-    private const string AllItemsCacheKey = "all-item";
+    private const string AllItemsCacheKey = "all-table";
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     private readonly ITableBusiness _tableBusiness;
     private readonly IMemoryCache _memoryCache;
     private readonly IDistributedCache _distributedCache;
-    private readonly ILogger<ItemController> _logger;
+    private readonly ILogger<ingredientController> _logger;
 
-    public ItemController(
+    public TableController(
         ITableBusiness tableBusiness,
         IMemoryCache memoryCache,
         IDistributedCache distributedCache,
-        ILogger<ItemController> logger)
+        ILogger<ingredientController> logger)
     {
         _tableBusiness = tableBusiness;
         _memoryCache = memoryCache;
@@ -35,62 +35,62 @@ public sealed class ItemController : ControllerBase
 
     
     [HttpPost("create-table")]
-    public async Task<ActionResult<TablesModel>> CreateItem(
-        [FromBody] TablesModel model,
+    public async Task<ActionResult<TableModel>> CreateTable(
+        [FromBody] TableModel model,
         CancellationToken cancellationToken)
     {
-        model.Tableid = _tableBusiness.Create(model);
+        model.tableid = _tableBusiness.Create(model);
         _memoryCache.Remove(AllItemsCacheKey);
-        await _distributedCache.RemoveAsync($"item_{model.Tableid}", cancellationToken);
+        await _distributedCache.RemoveAsync($"table_{model.tableid}", cancellationToken);
 
         _logger.LogInformation(
-            "Đã nhập thông tin bàn mới {Tableid} - {Tablename}, số chỗ: {Tablesize}",
-            model.Tableid,
+            "Đã nhập thông tin bàn mới {tableid} - {Tablename}, số chỗ: {Tableize}",
+            model.tableid,
             model.Tablename,
             model.Tablesize);
         return Ok(model);
     }
 
-    //[HttpPost("update-item")]
-    //public async Task<ActionResult<ItemModel>> UpdateItem(
-    //    [FromBody] ItemModel model,
-    //    CancellationToken cancellationToken)
-    //{
-    //    if (string.IsNullOrWhiteSpace(model.item_id))
-    //    {
-    //        throw new ArgumentException("Mã xe không được để trống.", nameof(model.item_id));
-    //    }
+    [HttpPost("update-table")]
+    public async Task<ActionResult<TableModel>> UpdateTable(
+        [FromBody] TableModel model,
+        CancellationToken cancellationToken)
+    {
+        if (model.tableid == Guid.Empty)
+        {
+            throw new ArgumentException("Mã bàn không được để trống.", nameof(model.tableid));
+        }
 
-    //    _itemBusiness.Update(model);
-    //    _memoryCache.Remove(AllItemsCacheKey);
-    //    await _distributedCache.RemoveAsync($"item_{model.item_id}", cancellationToken);
+        _tableBusiness.Update(model);
+        _memoryCache.Remove(AllItemsCacheKey);
+        await _distributedCache.RemoveAsync($"item_{model.tableid}", cancellationToken);
 
-    //    _logger.LogInformation(
-    //        "Đã cập nhật xe {ItemId} - {ItemName}, giá {ItemPrice}",
-    //        model.item_id,
-    //        model.item_name,
-    //        model.item_price);
-    //    return Ok(model);
-    //}
+        _logger.LogInformation(
+            "Đã cập nhật thông tin bàn {tableid} - {Tablename}, số chỗ: {Tableize}",
+            model.tableid,
+            model.Tablename,
+            model.Tablesize);
+        return Ok(model);
+    }
 
-    //[HttpGet("get-all")]
-    //[ApiKey]
-    //public ActionResult<IEnumerable<ItemModel>> GetDatabAll()
-    //{
-    //    if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<ItemModel>? items) && items is not null)
-    //    {
-    //        _logger.LogInformation("Memory cache hit cho danh sách xe");
-    //        return Ok(items);
-    //    }
 
-    //    _logger.LogInformation("Memory cache miss cho danh sách xe");
-    //    items = _itemBusiness.GetDataAll();
-    //    var cacheOptions = new MemoryCacheEntryOptions()
-    //        .SetAbsoluteExpiration(TimeSpan.FromMinutes(30))
-    //        .SetSlidingExpiration(TimeSpan.FromMinutes(5));
-    //    _memoryCache.Set(AllItemsCacheKey, items, cacheOptions);
-    //    return Ok(items);
-    //}
+    [HttpGet("get-all")]
+    public ActionResult<IEnumerable<TableModel>> GetDatabAll()
+    {
+        if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<TableModel>? items) && items is not null)
+        {
+            _logger.LogInformation("Memory cache hit cho danh sách xe");
+            return Ok(items);
+        }
+
+        _logger.LogInformation("Memory cache miss cho danh sách xe");
+        items = _tableBusiness.GetDataAll();
+        var cacheOptions = new MemoryCacheEntryOptions()
+            .SetAbsoluteExpiration(TimeSpan.FromMinutes(30))
+            .SetSlidingExpiration(TimeSpan.FromMinutes(5));
+        _memoryCache.Set(AllItemsCacheKey, items, cacheOptions);
+        return Ok(items);
+    }
 
     //[HttpPost("search")]
     //public ActionResult<ResponseModel> Search([FromBody] Dictionary<string, object> formData)

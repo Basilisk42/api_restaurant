@@ -6,8 +6,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddAuthorization();
-builder.Services.AddScoped<ITableBusiness, TablesBusiness>();
+builder.Services.AddScoped<ITableBusiness, TableBusiness>();
+builder.Services.AddScoped<IingredientBusiness, ingredientBusiness>();
 builder.Services.AddScoped<ITableRepository, TableRepository>();
+builder.Services.AddScoped<IingredientRepository, ingredientRepository>();
 builder.Services.AddTransient<IDatabaseHelper, DatabaseHelper>();
 builder.Services.AddMemoryCache();
 builder.Services.AddDistributedMemoryCache();

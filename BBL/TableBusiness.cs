@@ -3,19 +3,19 @@ using model;
 
 namespace BBL
 {
-    public partial class TablesBusiness : ITableBusiness
+    public partial class TableBusiness : ITableBusiness
     {
         private ITableRepository _res;
-        public TablesBusiness(ITableRepository TablesGroupRes)
+        public TableBusiness(ITableRepository TablesGroupRes)
         {
             _res = TablesGroupRes;
         }
-        public Guid Create(TablesModel model) => _res.Create(model);
-        public bool Update(TablesModel model)
+        public Guid Create(TableModel model) => _res.Create(model);
+        public bool Update(TableModel model)
         {
             return _res.Update(model);
         }
-        public List<TablesModel> GetDataAll()
+        public List<TableModel> GetDataAll()
         {
             return _res.GetDataAll();
         }
