@@ -13,5 +13,6 @@ namespace DAL
         Guid Create(Menu_ItemModel model);
         bool Update(Menu_ItemModel model);
         List<Menu_ItemModel> GetDataAll();
+        Menu_ItemModel GetDatabyID(string id);
     }
 }

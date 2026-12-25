@@ -9,8 +9,8 @@ namespace BLL
 {
     public partial interface IModifierBusiness
     {
-        bool Create(ModifierModel model);
+        Guid Create(ModifierModel model);
         bool Update(ModifierModel model);
-        ModifierModel GetDatabyID(string id);
+        List<ModifierModel> GetDatabyID(Guid id);
     }
 }

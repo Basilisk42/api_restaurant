@@ -6,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddAuthorization();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IItemBusiness,ItemBusiness>();
+builder.Services.AddScoped<IItemRepository,ItemRepository>();
 builder.Services.AddScoped<ITableBusiness, TableBusiness>();
 builder.Services.AddScoped<IingredientBusiness, ingredientBusiness>();
 builder.Services.AddScoped<ITableRepository, TableRepository>();
