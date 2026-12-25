@@ -1,4 +1,5 @@
 using BBL;
+using BLL;
 using DAL;
 using DAL.Helper;
 
@@ -9,10 +10,14 @@ builder.Services.AddAuthorization();
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<IItemBusiness,ItemBusiness>();
 builder.Services.AddScoped<IItemRepository,ItemRepository>();
+builder.Services.AddScoped<IModifierBusiness, ModifierBusiness>();
+builder.Services.AddScoped<IModifierRepository, ModifierRepository>();
 builder.Services.AddScoped<ITableBusiness, TableBusiness>();
-builder.Services.AddScoped<IingredientBusiness, ingredientBusiness>();
 builder.Services.AddScoped<ITableRepository, TableRepository>();
+builder.Services.AddScoped<IingredientBusiness, ingredientBusiness>();
 builder.Services.AddScoped<IingredientRepository, ingredientRepository>();
+builder.Services.AddScoped<IEmployeeBusiness, EmployeeBusiness>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddTransient<IDatabaseHelper, DatabaseHelper>();
 builder.Services.AddMemoryCache();
 builder.Services.AddDistributedMemoryCache();

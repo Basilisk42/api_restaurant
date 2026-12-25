@@ -17,14 +17,23 @@ namespace DAL
         {
             public Guid modifierid { get; set; }
             public string modifiername { get; set; }
-            public string modifierprice { get; set; }
+            public int modifierprice { get; set; }
+            public Guid itemid { get; set; }
             public string listjson_ingredient { get; set; }
             public long RecordCount { get; set; }
         }
         public ModifierRepository(IDatabaseHelper dbHelper) => _dbHelper = dbHelper;
-        public Guid Create(ModifierModel model) =>
-    _dbHelper.ExecuteScalar<Guid>("sp_createModifier",
-        new { model.Modifiername, model.Modifierprice },
+        public Guid Create(ModifierModel model, Guid existingItem) =>
+    _dbHelper.ExecuteScalar<Guid>("sp_createmodifier",
+        new
+        {
+            itemid = existingItem, // Đổi tên thuộc tính thành itemid để khớp với @itemid trong SQL
+            model.Modifiername,
+            model.Modifierprice,
+            listjson_ingredient = model.listjson_ingredient == null
+                ? null
+                : MessageConvert.SerializeObject(model.listjson_ingredient) // Bổ sung tham số JSON bị thiếu
+        },
         CommandType.StoredProcedure);
         public bool Update(ModifierModel model) => Save("sp_updateModifier", model);
         private bool Save(string procedureName, ModifierModel model)
@@ -53,11 +62,12 @@ namespace DAL
             {
                 modifierid = row.modifierid,
                 Modifiername = row.modifiername,
-                Modifierprice = int.Parse(row.modifierprice),
+                itemid = row.itemid,
+                Modifierprice = row.modifierprice,
                 listjson_ingredient = string.IsNullOrWhiteSpace(row.listjson_ingredient)
                     ? null
                     : row.listjson_ingredient.Replace("$", "")
-                        .DeserializeObject<List<Reqingredient>>()
+                        .DeserializeObject<List<ReqingredientModel>>()
             };
         }
     }

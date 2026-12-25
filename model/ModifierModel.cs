@@ -12,6 +12,6 @@ namespace Model
         public Guid itemid { get; set; }
         public string Modifiername { get; set; }
         public int Modifierprice { get; set; }
-        public List<Reqingredient> listjson_ingredient { get; set; }
+        public List<ReqingredientModel> listjson_ingredient { get; set; }
     }
 }

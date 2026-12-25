@@ -6,11 +6,12 @@ using System.Threading.Tasks;
 
 namespace Model
 {
-    public class Reqingredient
+    public class ReqingredientModel
     {
         public Guid reqingredientid { get; set; }
         public Guid modifierid { get; set;}
         public Guid ingredientid { get; set; }
         public decimal Quantity {  get; set; }
+        public int status { get; set; }
     }
 }
