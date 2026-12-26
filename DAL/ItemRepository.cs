@@ -19,7 +19,7 @@ namespace DAL
             public string Itemname { get; set; }
             public string Itemtype { get; set; }
             public byte[] Itemimage { get; set; }
-            public string listjson_modifiers { get; set; }
+            public string listjson_modifier { get; set; }
             public long RecordCount { get; set; }
         }
         public ItemRepository(IDatabaseHelper dbHelper) => _dbHelper = dbHelper;
@@ -57,9 +57,9 @@ namespace DAL
                 Itemname = row.Itemname,
                 Itemtype = row.Itemtype,
                 Itemimage = row.Itemimage,
-                listjson_modifier = string.IsNullOrWhiteSpace(row.listjson_modifiers)
+                listjson_modifier = string.IsNullOrWhiteSpace(row.listjson_modifier)
                     ? null
-                    : row.listjson_modifiers.Replace("$", "")
+                    : row.listjson_modifier.Replace("$", "")
                         .DeserializeObject<List<ModifierModel>>()
             };
         }

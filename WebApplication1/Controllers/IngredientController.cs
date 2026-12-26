@@ -52,7 +52,7 @@ public sealed class ingredientController : ControllerBase
         return Ok(model);
     }
 
-    [HttpGet("get-all")]
+    [HttpGet("GetAll")]
     public ActionResult<IEnumerable<ingredientModel>> GetDatabAll()
     {
         if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<ingredientModel>? items) && items is not null)
@@ -70,7 +70,7 @@ public sealed class ingredientController : ControllerBase
         return Ok(items);
     }
 
-    [HttpGet("get-by-id/{id}")]
+    [HttpGet("GetById/{id}")]
     public async Task<ActionResult<ingredientModel>> GetById(
         string id,
         CancellationToken cancellationToken)

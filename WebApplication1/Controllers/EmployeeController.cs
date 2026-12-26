@@ -79,7 +79,7 @@ public sealed class EmployeeController : ControllerBase
     }
 
 
-    [HttpGet("get-all")]
+    [HttpGet("GetAll")]
     public ActionResult<IEnumerable<EmployeeModel>> GetDatabAll()
     {
         if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<EmployeeModel>? items) && items is not null)
@@ -97,7 +97,7 @@ public sealed class EmployeeController : ControllerBase
         return Ok(items);
     }
 
-    [HttpGet("get-by-id/{id}")]
+    [HttpGet("GetById/{id}")]
     public async Task<ActionResult<EmployeeModel>> GetById(
         string id,
         CancellationToken cancellationToken)

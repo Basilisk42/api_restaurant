@@ -89,7 +89,7 @@ public sealed class ItemController : ControllerBase
     }
 
 
-    [HttpGet("get-all")]
+    [HttpGet("GetAll")]
     public ActionResult<IEnumerable<Menu_ItemModel>> GetDatabAll()
     {
         if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<Menu_ItemModel>? items) && items is not null)
@@ -116,39 +116,14 @@ public sealed class ItemController : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("get-by-id/{id}")]
-    public async Task<ActionResult<Menu_ItemModel>> GetDatabyID(
-        string id,
-        CancellationToken cancellationToken)
+    [Route("GetById/{id}")]
+    [HttpGet]
+    public Menu_ItemModel GetDatabyID(string id)
     {
-        if (string.IsNullOrWhiteSpace(id))
-        {
-            throw new ArgumentException("Mã xe không được để trống.", nameof(id));
-        }
-
-        var cacheKey = $"item_{id}";
-        var cachedData = await _distributedCache.GetStringAsync(cacheKey, cancellationToken);
-        if (!string.IsNullOrWhiteSpace(cachedData))
-        {
-            _logger.LogInformation("Distributed cache hit cho xe {ItemId}", id);
-            return Ok(JsonSerializer.Deserialize<Menu_ItemModel>(cachedData, JsonOptions));
-        }
-
-        _logger.LogInformation("Distributed cache miss cho xe {ItemId}", id);
-        var item = _itemBusiness.GetDataByID(id)
-            ?? throw new KeyNotFoundException($"Không tìm thấy xe có mã '{id}'.");
-
-        await _distributedCache.SetStringAsync(
-            cacheKey,
-            JsonSerializer.Serialize(item, JsonOptions),
-            new DistributedCacheEntryOptions
-            {
-                AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
-                SlidingExpiration = TimeSpan.FromMinutes(10)
-            },
-            cancellationToken);
-
-        return Ok(item);
+        var hoaDon = _itemBusiness.GetDataByID(id)
+            ?? throw new KeyNotFoundException($"Không tìm thấy hóa đơn có mã '{id}'.");
+        _logger.LogInformation("Đã đọc hóa đơn {HoaDonId}", id);
+        return hoaDon;
     }
 
     //[HttpPost("search")]

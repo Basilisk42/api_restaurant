@@ -75,7 +75,7 @@ public sealed class TableController : ControllerBase
     }
 
 
-    [HttpGet("get-all")]
+    [HttpGet("GetAll")]
     public ActionResult<IEnumerable<TableModel>> GetDatabAll()
     {
         if (_memoryCache.TryGetValue(AllItemsCacheKey, out List<TableModel>? items) && items is not null)
@@ -93,7 +93,7 @@ public sealed class TableController : ControllerBase
         return Ok(items);
     }
 
-    [HttpGet("get-by-id/{id}")]
+    [HttpGet("GetById/{id}")]
     public async Task<ActionResult<TableModel>> GetById(
         string id,
         CancellationToken cancellationToken)

@@ -76,7 +76,7 @@ namespace API.Controllers
             return _modifierBusiness.GetDatabyID(model.modifierid.ToString());
         }
 
-        [Route("get-by-id/{id}")]
+        [Route("GetById/{id}")]
         [HttpGet]
         public ModifierModel GetDatabyID(string id)
         {
