@@ -7,5 +7,6 @@ namespace DAL
         Guid Create(EmployeeModel model);
         bool Update(EmployeeModel model);
         List<EmployeeModel> GetDataAll();
+        EmployeeModel GetById(string id);
     }
 }

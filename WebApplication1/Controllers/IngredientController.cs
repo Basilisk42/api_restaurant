@@ -70,6 +70,41 @@ public sealed class ingredientController : ControllerBase
         return Ok(items);
     }
 
+    [HttpGet("get-by-id/{id}")]
+    public async Task<ActionResult<ingredientModel>> GetById(
+        string id,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            throw new ArgumentException("Mã xe không được để trống.", nameof(id));
+        }
+
+        var cacheKey = $"item_{id}";
+        var cachedData = await _distributedCache.GetStringAsync(cacheKey, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(cachedData))
+        {
+            _logger.LogInformation("Distributed cache hit cho xe {ItemId}", id);
+            return Ok(JsonSerializer.Deserialize<ingredientModel>(cachedData, JsonOptions));
+        }
+
+        _logger.LogInformation("Distributed cache miss cho xe {ItemId}", id);
+        var item = _ingredientBusiness.GetByID(id)
+            ?? throw new KeyNotFoundException($"Không tìm thấy xe có mã '{id}'.");
+
+        await _distributedCache.SetStringAsync(
+            cacheKey,
+            JsonSerializer.Serialize(item, JsonOptions),
+            new DistributedCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
+                SlidingExpiration = TimeSpan.FromMinutes(10)
+            },
+            cancellationToken);
+
+        return Ok(item);
+    }
+
     //[HttpPost("search")]
     //public ActionResult<ResponseModel> Search([FromBody] Dictionary<string, object> formData)
     //{

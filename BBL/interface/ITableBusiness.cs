@@ -11,6 +11,7 @@ namespace BBL
     {
         Guid Create(TableModel model);
         bool Update(TableModel model);
+        TableModel GetById(string id);
         List<TableModel> GetDataAll();
     }
 }

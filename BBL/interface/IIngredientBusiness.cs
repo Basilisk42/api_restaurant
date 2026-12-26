@@ -12,5 +12,6 @@ namespace BBL
     {
         Guid Create(ingredientModel model);
         List<ingredientModel> GetDataAll();
+        ingredientModel GetByID(string id);
     }
 }

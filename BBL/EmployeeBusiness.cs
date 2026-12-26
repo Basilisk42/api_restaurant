@@ -19,5 +19,9 @@ namespace BBL
         {
             return _res.GetDataAll();
         }
+        public EmployeeModel GetByID(string id)
+        {
+            return _res.GetById(id);
+        }
     }
 }

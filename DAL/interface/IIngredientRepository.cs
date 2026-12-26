@@ -6,5 +6,6 @@ namespace DAL
     {
         Guid Create(ingredientModel model);
         List<ingredientModel> GetDataAll();
+        ingredientModel GetById(string id);
     }
 }

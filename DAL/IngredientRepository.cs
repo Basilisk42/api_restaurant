@@ -16,5 +16,8 @@ namespace DAL
         public List<ingredientModel> GetDataAll() =>
             _dbHelper.Query<ingredientModel>("sp_sltingredient",
                 commandType: CommandType.StoredProcedure).ToList();
+        public ingredientModel GetById(string id) =>
+            _dbHelper.QueryFirstOrDefault<ingredientModel>("sp_sltingredientdetail",
+                new { ingredientid = id }, CommandType.StoredProcedure);
     }
 }

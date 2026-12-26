@@ -21,5 +21,9 @@ namespace BBL
         {
             return _res.GetDataAll();
         }
+        public ingredientModel GetByID(string id)
+        {
+            return _res.GetById(id);
+        }
     }
 }

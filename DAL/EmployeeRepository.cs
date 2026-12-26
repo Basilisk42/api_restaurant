@@ -28,5 +28,8 @@ namespace DAL
         public List<EmployeeModel> GetDataAll() =>
             _dbHelper.Query<EmployeeModel>("sp_sltemployee",
                 commandType: CommandType.StoredProcedure).ToList();
+        public EmployeeModel GetById(string id)=>
+            _dbHelper.QueryFirstOrDefault<EmployeeModel>("sp_sltemployeedetail",
+                new { employeeid = id }, CommandType.StoredProcedure);
     }
 }

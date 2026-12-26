@@ -1,5 +1,6 @@
 ﻿using DAL;
 using model;
+using Model;
 
 namespace BBL
 {
@@ -18,6 +19,10 @@ namespace BBL
         public List<TableModel> GetDataAll()
         {
             return _res.GetDataAll();
+        }
+        public TableModel GetById(string id)
+        {
+            return _res.GetById(id);
         }
     }
 }

@@ -13,5 +13,6 @@ namespace DAL
         Guid Create(TableModel model);
         bool Update(TableModel model);
         List<TableModel> GetDataAll();
+        TableModel GetById(string Id);
     }
 }

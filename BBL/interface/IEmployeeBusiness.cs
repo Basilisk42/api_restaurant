@@ -6,6 +6,7 @@ namespace BBL
     {
         Guid Create(EmployeeModel model);
         bool Update(EmployeeModel model);
+        EmployeeModel GetByID(string id);
         List<EmployeeModel> GetDataAll();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using DAL.Helper;
 using model;
+using Model;
 using System.Data;
 namespace DAL
 {
@@ -25,5 +26,8 @@ namespace DAL
         public List<TableModel> GetDataAll() =>
             _dbHelper.Query<TableModel>("sp_slttable",
                 commandType: CommandType.StoredProcedure).ToList();
+        public TableModel GetById(string id) =>
+            _dbHelper.QueryFirstOrDefault<TableModel>("sp_slttabledetail",
+                new { tableid = id }, CommandType.StoredProcedure);
     }
 }

@@ -5,6 +5,7 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using System.Text.Json;
 using Asp.Versioning;
+using Model;
 
 namespace api_restaurant_admin.Controllers;
 [ApiController]
@@ -90,6 +91,41 @@ public sealed class TableController : ControllerBase
             .SetSlidingExpiration(TimeSpan.FromMinutes(5));
         _memoryCache.Set(AllItemsCacheKey, items, cacheOptions);
         return Ok(items);
+    }
+
+    [HttpGet("get-by-id/{id}")]
+    public async Task<ActionResult<TableModel>> GetById(
+        string id,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            throw new ArgumentException("Mã xe không được để trống.", nameof(id));
+        }
+
+        var cacheKey = $"item_{id}";
+        var cachedData = await _distributedCache.GetStringAsync(cacheKey, cancellationToken);
+        if (!string.IsNullOrWhiteSpace(cachedData))
+        {
+            _logger.LogInformation("Distributed cache hit cho xe {ItemId}", id);
+            return Ok(JsonSerializer.Deserialize<TableModel>(cachedData, JsonOptions));
+        }
+
+        _logger.LogInformation("Distributed cache miss cho xe {ItemId}", id);
+        var item = _tableBusiness.GetById(id)
+            ?? throw new KeyNotFoundException($"Không tìm thấy xe có mã '{id}'.");
+
+        await _distributedCache.SetStringAsync(
+            cacheKey,
+            JsonSerializer.Serialize(item, JsonOptions),
+            new DistributedCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1),
+                SlidingExpiration = TimeSpan.FromMinutes(10)
+            },
+            cancellationToken);
+
+        return Ok(item);
     }
 
     //[HttpPost("search")]
